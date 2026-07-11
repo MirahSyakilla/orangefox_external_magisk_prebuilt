@@ -146,7 +146,8 @@ prop_area* prop_area::map_prop_area(const char* filename) {
 }
 
 void* prop_area::allocate_obj(const size_t size, uint_least32_t* const off) {
-  const size_t aligned = __BIONIC_ALIGN(size, sizeof(uint_least32_t));
+  constexpr size_t kPropAlign = sizeof(uint_least32_t);
+  const size_t aligned = (size + kPropAlign - 1) & ~(kPropAlign - 1);
   if (bytes_used_ + aligned > pa_data_size_) {
     return nullptr;
   }

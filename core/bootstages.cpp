@@ -759,7 +759,7 @@ void boot_complete(int client) {
 	auto_start_magiskhide();
 
 	if (access(MANAGERAPK, F_OK) == 0) {
-		// Install Magisk Manager if exists
+		// Install the manager APK if it exists
 		rename(MANAGERAPK, "/data/magisk.apk");
 		install_apk("/data/magisk.apk");
 	} else {
